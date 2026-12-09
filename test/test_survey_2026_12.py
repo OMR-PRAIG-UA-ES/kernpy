@@ -29,6 +29,12 @@ class SurveyKeptTokensTest(unittest.TestCase):
             with self.subTest(token=t):
                 self.assertEqual(t, cell(t))
 
+    def test_unmodelled_interpretations_round_trip_byte_for_byte(self):
+        src = "**kern\t**kern\n*clefG2\t*clefF4\n*tacet\t*15ma\n*Xbrackettup\t*X15ba\n*foo:bar\t*\n4c\t4C\n==\t==\n*-\t*-\n"
+        doc, errors = kp.loads(src)
+        self.assertEqual([], errors)
+        self.assertEqual(src, kp.dumps(doc, encoding=kp.Encoding.normalizedKern, show_measure_numbers=False))
+
     def test_invisible_barline_is_kept(self):
         self.assertEqual("=-", cell("=-"))
         self.assertEqual("=:|!-", cell("=:|!-"))

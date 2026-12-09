@@ -38,10 +38,12 @@ Release notes up to 1.9.3 are in [GitHub Releases](https://github.com/OMR-PRAIG-
     `*15ma`, `*X15ma`, `*15ba`, `*X15ba`, `*Xbrackettup`, any `*<name>`) and section labels with spaces are kept
     as written; anything else that is not read whole is an error, kept as an `ErrorToken` and reported.
   - `=-` (invisible barline) is kept, with its `-`, on any barline type (`=:|!-`); its row used to vanish.
-    Barlines with more than two `=` (`====`) are kept as written.
+    Barlines with more than two `=` (`====`) are kept as written: Verovio's `iohumdrum.cpp` reads any
+    barline that starts with `==` as a final barline, so the extra `=` carry no meaning and nothing is lost.
   - Each note of a chord keeps its own ties, slurs, articulations and other signs (`4d] 4g` stays so; it was
     `4d] 4g]`, which ties the G too). The stem and the beams are the chord's and still go on every note.
-  - Doubled signs are kept: `^^` (heavy accent) and `::`.
+  - Doubled signs are kept: `^^` is a heavy accent and `::` an arpeggio across the staves of a system, not
+    a repeated `^` or `:` (Verovio's `iohumdrum.cpp`: the heavy-accent slot for `^^`, `addArpeggio` for `::`).
   - `basicKern` / `basicExtendedKern` keep every note of a chord with signs (it kept only the first).
   - A `"` at the start of a field (`"u-` in `**text`) no longer opens a CSV quote that swallowed the
     following lines: files are read with `quoting=csv.QUOTE_NONE`.
