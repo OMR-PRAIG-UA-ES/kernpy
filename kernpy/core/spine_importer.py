@@ -6,6 +6,7 @@ from typing import Optional
 from antlr4 import InputStream, CommonTokenStream, ParseTreeWalker, BailErrorStrategy, \
     PredictionMode
 from antlr4.error.Errors import ParseCancellationException
+from antlr4.Token import Token as AntlrToken
 
 from .generated.kernSpineLexer import kernSpineLexer
 from .generated.kernSpineParser import kernSpineParser
@@ -80,11 +81,20 @@ class SpineImporter(ABC):
         fast._errHandler = BailErrorStrategy()
         try:
             tree = getattr(fast, start_rule)()
-            if lexical_errors.getNumberErrorsFound() == 0:
+            if lexical_errors.getNumberErrorsFound() == 0 and fast.getTokenStream().LA(1) == AntlrToken.EOF:
                 return tree
         except ParseCancellationException:
             pass
         # Stage 2 (also when the lexer complained in stage 1, which a bailing parser does not see): full
         # LL, with the error listener, which reports what is really wrong.
-        return getattr(parser_for(PredictionMode.LL, self.error_listener), start_rule)()
+        slow = parser_for(PredictionMode.LL, self.error_listener)
+        tree = getattr(slow, start_rule)()
+        # The start rules do not end in EOF, so a cell the grammar reads only in part (`*Xbrackettup` read as
+        # `*`, `*>1, 3` as `*>1`) used to parse "fine" and lose the rest without a word. The whole cell must be read.
+        if self.error_listener.getNumberErrorsFound() == 0 and slow.getTokenStream().LA(1) != AntlrToken.EOF:
+            resto = slow.getTokenStream().LT(1)
+            self.error_listener.syntaxError(slow, resto, resto.line, resto.column,
+                                            f"only part of the token was read; {encoding[resto.start:]!r} left over",
+                                            None)
+        return tree
 

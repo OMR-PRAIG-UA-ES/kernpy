@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from typing import List
 
 from antlr4 import InputStream, CommonTokenStream, ParseTreeWalker, BailErrorStrategy, \
@@ -55,9 +56,34 @@ class KernSpineImporter(SpineImporter):
         self.error_listener.errors = []
 
         tree = self._parse(encoding, kernSpineLexer, kernSpineParser, 'start')
+        if self.error_listener.getNumberErrorsFound() > 0 and encoding.startswith('=') and encoding.endswith('-') \
+                and len(encoding) > 2:
+            # `-` (invisible) after a barline type the grammar does not combine it with (`=:|!-`)
+            sin = self.import_token(encoding[:-1])
+            if isinstance(sin, BarToken):
+                return BarToken(sin.encoding + '-')
+        if self.error_listener.getNumberErrorsFound() > 0:
+            otra = self._other_interpretation(encoding)
+            if otra is not None:
+                return otra
+            raise ValueError(str(self.error_listener).strip())
         walker = ParseTreeWalker()
         listener = KernSpineListener()
         walker.walk(listener, tree)
-        if self.error_listener.getNumberErrorsFound() > 0:
-            raise ValueError(str(self.error_listener).strip())
         return listener.token
+
+    #: A tandem interpretation the grammar does not model: `*` and a name (`*tacet`, `*15ma`, `*X15ba`,
+    #: `*Xbrackettup`), possibly with an argument in brackets or after a colon. Humdrum allows any
+    #: interpretation, so these are kept as they are, not reported as errors.
+    _OTHER_INTERPRETATION = re.compile(r'^\*(?!\*)[A-Za-z0-9_+#.\-]+(?:[:(\[].*)?$')
+
+    @classmethod
+    def _other_interpretation(cls, encoding: str):
+        """The token to keep for a tandem interpretation the grammar cannot read whole, or None.
+
+        A section label (`*>` and any text, `*>1, 3`) is kept whole too."""
+        if encoding.startswith('*>') or cls._OTHER_INTERPRETATION.match(encoding):
+            return SimpleToken(encoding, TokenCategory.OTHER)
+        if re.match(r'^={3,}', encoding):   # `===`, `====`: found in corpora, kept as written
+            return BarToken(encoding)
+        return None

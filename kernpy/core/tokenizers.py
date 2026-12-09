@@ -5,7 +5,7 @@ from enum import Enum
 from abc import ABC, abstractmethod
 from typing import List, Union, Set, Optional
 
-from .tokens import DECORATION_SEPARATOR, Token, TOKEN_SEPARATOR, KeySignatureToken
+from .tokens import DECORATION_SEPARATOR, Token, TOKEN_SEPARATOR, KeySignatureToken, ChordToken
 from .gkern import pitch_to_gkern_string, ClefFactory, remap_key_signature_for_clef
 from .transposer import AgnosticPitch, PitchImporterFactory
 from .pitch_models import AccidentalDisplayState, split_kern_pitch_encoding
@@ -193,11 +193,16 @@ class BekernTokenizer(Tokenizer):
         if DECORATION_SEPARATOR not in ekern_content:
             return ekern_content
 
-        reduced_content = ekern_content.split(DECORATION_SEPARATOR)[0]  # Discard all decoration tokens
-        if reduced_content.endswith(TOKEN_SEPARATOR):
-            reduced_content = reduced_content[:-1] # Remove the last TOKEN_SEPARATOR if it exists
-
-        return reduced_content
+        # Each note of a chord on its own: cutting the whole chord at its first decoration kept only
+        # the first note (`4@d·] 4@g` -> `4@d`).
+        notas = ekern_content.split(' ') if isinstance(token, ChordToken) else [ekern_content]
+        reducidas = []
+        for nota in notas:
+            reduced_content = nota.split(DECORATION_SEPARATOR)[0]  # Discard all decoration tokens
+            if reduced_content.endswith(TOKEN_SEPARATOR):
+                reduced_content = reduced_content[:-1]  # Remove the last TOKEN_SEPARATOR if it exists
+            reducidas.append(reduced_content)
+        return ' '.join(reducidas)
 
 
 class BkernTokenizer(Tokenizer):

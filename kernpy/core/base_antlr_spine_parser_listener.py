@@ -36,10 +36,26 @@ class BaseANTLRSpineParserListener(kernSpineParserListener):
         Returns (None):
             None
         """
-        for existing_decoration in self.decorations:
+        for i, existing_decoration in enumerate(self.decorations):
             if existing_decoration.encoding == new_decoration.encoding:
+                # a doubled sign means something else: `^^` is a heavy accent, `::` an arpeggio across staves
+                if new_decoration.encoding in self._DOUBLED:   # doubled once; a third one adds nothing
+                    self.decorations[i] = Subtoken(new_decoration.encoding * 2, new_decoration.category)
+                return
+            if existing_decoration.encoding == new_decoration.encoding * 2:
                 return
         self.decorations.append(new_decoration)
+
+    #: Signs whose doubling is a sign of its own, so a repeated one is not a duplicate.
+    _DOUBLED = {'^', ':'}
+
+    def enterNote(self, ctx: kernSpineParser.NoteContext):
+        # Each note of a chord has its own signs (`4d] 4g`: only the D is tied); the list used to be
+        # shared by the whole chord, so every note got every other note's ties, slurs and articulations.
+        self.decorations = []
+
+    def enterRest(self, ctx: kernSpineParser.RestContext):
+        self.decorations = []
 
     def enterStart(self, ctx: kernSpineParser.StartContext):
         self.token = None
@@ -141,8 +157,25 @@ class BaseANTLRSpineParserListener(kernSpineParserListener):
         self.in_chord = True
         self.chord_tokens = []
 
+    #: Signs that belong to the chord, not to one of its notes: the stem and the beams. Humdrum writes them
+    #: on any note (often only the first), and every note of the chord carries them on export.
+    _CHORD_SIGNS = set('/\\LJKk')
+
     def exitChord(self, ctx: kernSpineParser.ChordContext):
         self.in_chord = False
+        comunes = []
+        for nota in self.chord_tokens:
+            for d in getattr(nota, 'decoration_subtokens', None) or []:
+                if (d.encoding[:1] in self._CHORD_SIGNS and set(d.encoding[1:]) <= self._CHORD_SIGNS | {'<', '>'}
+                        and all(c.encoding != d.encoding for c in comunes)):   # `L<`: a beam with its marker
+                    comunes.append(d)
+        for nota in self.chord_tokens:
+            propias = getattr(nota, 'decoration_subtokens', None)
+            if propias is None:
+                continue
+            for d in comunes:
+                if all(p.encoding != d.encoding for p in propias):
+                    propias.append(Subtoken(d.encoding, d.category))
         self.token = ChordToken(ctx.getText(), TokenCategory.CHORD, self.chord_tokens)
 
     def exitEmpty(self, ctx: kernSpineParser.EmptyContext):
@@ -214,6 +247,9 @@ class BaseANTLRSpineParserListener(kernSpineParserListener):
         elif txt_without_number == ':|!|:':
             txt_without_number = ':|!|:'
 
+        # `=-` is an invisible barline: a property of the barline, kept in its encoding. It used to set
+        # `hidden`, which the exporter reads as "leave this cell out", so the whole row vanished.
+        if "-" in ctx.getText():
+            txt_without_number += "-"
         self.token = BarToken(txt_without_number)
-        self.token.hidden = "-" in ctx.getText()  # hidden
 

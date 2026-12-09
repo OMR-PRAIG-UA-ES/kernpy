@@ -39,7 +39,7 @@ class DynamSpineImporterTest(unittest.TestCase):
 
     def test_measure_1(self):
         encoding_input = "=:|!-"
-        self.do_test_token_exported(encoding_input, "=:|!")
+        self.do_test_token_exported(encoding_input, "=:|!-")  # `-`: an invisible barline, kept
         self.do_test_token_category(encoding_input, kp.TokenCategory.BARLINES)
 
     def test_measure_2(self):

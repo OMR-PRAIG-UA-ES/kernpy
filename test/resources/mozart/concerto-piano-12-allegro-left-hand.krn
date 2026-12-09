@@ -3,6 +3,7 @@
 *staff2
 *ICklav
 *Ipiano
+*LH
 *I"
 *>[A,A,B,B]
 *>norep[A,B]
@@ -12,6 +13,7 @@
 *F:
 *M3/4
 *MM144
+=-
 8F(L
 8A
 8c
@@ -69,54 +71,54 @@
 4FF
 4r
 *clefG2
-8.a(L 8.cc(L
+8.a(L 8.ccL
 16gJk 16b-Jk
 =
-4f) 4a)
+4f) 4a
 4f 4a
-8.f(L 8.a(L
+8.f(L 8.aL
 16cJk 16gJk
 =
-4A) 4f)
+4A) 4f
 4A 4f
-4A( 4f(
+4A( 4f
 =
-4c) 4g)
+4c) 4g
 4c' 4g'
 4c' 4g'
 =
-4c( 4g(
-4f) 4a)
-8.a(L 8.cc(L
+4c( 4g
+4f) 4a
+8.a(L 8.ccL
 16gJk 16b-Jk
 =
-4f) 4a)
+4f) 4a
 4f 4a
-8.f(L 8.a(L
+8.f(L 8.aL
 16cJk 16gJk
 =
-4A) 4f)
+4A) 4f
 4A 4f
 4A 4f
 =
 4c 4g
 4r
-4c( 4g(
+4c( 4g
 =
 4f)
 4r
-4c( 4e( 4b-(
+4c( 4e 4b-
 =
-4f) 4a)
+4f) 4a
 4r
 *clefF4
-4C( 4E( 4B-(
+4C 4E 4B-(
 =
-4F) 4A)
+4F 4A)
 4r
-4CC#( 4C#(
+4CC#( 4C#
 =
-8DD) 8D)
+8DD) 8D
 8F(L
 8A
 8F
@@ -249,16 +251,16 @@
 4r
 =
 4A(
-4c) 4f)
+4c 4f)
 4r
 =
 4Bn(
-4d) 4g)
+4d 4g)
 4r
 =
 4c
-4A( 4c(
-4F) 4dn)
+4A 4c(
+4F 4dn)
 =
 4G 4Bn
 4r
@@ -285,7 +287,7 @@
 12f
 12gJ
 =
-4c) 4e)
+4c) 4e
 *clefF4
 4E
 4G
@@ -737,54 +739,54 @@
 4FF
 4r
 *clefG2
-8.a(L 8.cc(L
+8.a(L 8.ccL
 16gJk 16b-Jk
 =
-4f) 4a)
+4f) 4a
 4f 4a
-8.f(L 8.a(L
+8.f(L 8.aL
 16cJk 16gJk
 =
-4A) 4f)
+4A) 4f
 4A 4f
-4A( 4f(
+4A( 4f
 =
-4c) 4g)
+4c) 4g
 4c' 4g'
 4c' 4g'
 =
-4c( 4g(
-4f) 4a)
-8.a(L 8.cc(L
+4c( 4g
+4f) 4a
+8.a(L 8.ccL
 16gJk 16b-Jk
 =
-4f) 4a)
+4f) 4a
 4f 4a
-8.f(L 8.a(L
+8.f(L 8.aL
 16cJk 16gJk
 =
-4A) 4f)
+4A) 4f
 4A 4f
 4A 4f
 =
 4c 4g
 4r
-4c( 4g(
+4c( 4g
 =
 4f)
 4r
-4c( 4e( 4b-(
+4c( 4e 4b-
 =
-4f) 4a)
+4f) 4a
 4r
 *clefF4
-4C( 4E( 4B-(
+4C 4E 4B-(
 =
-4F) 4A)
+4F 4A)
 4r
-4CC#( 4C#(
+4CC#( 4C#
 =
-8DD) 8D)
+8DD) 8D
 8F(L
 8A
 8F
@@ -939,11 +941,11 @@
 4r
 =
 4D(
-4F) 4B-)
+4F 4B-)
 4r
 =
 4E(
-4G) 4c)
+4G 4c)
 4r
 =
 4F
@@ -974,7 +976,7 @@
 12B-
 12cJ
 =
-4F) 4A)
+4F 4A)
 4A
 4c
 =

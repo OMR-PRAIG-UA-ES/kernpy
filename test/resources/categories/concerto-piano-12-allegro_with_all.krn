@@ -3,6 +3,7 @@
 *staff2	*staff1	*staff1/2
 *ICklav	*ICklav	*
 *Ipiano	*Ipiano	*
+*LH	*RH	*
 *I"	*I"	*
 *>[A,A,B,B]	*>[A,A,B,B]	*>[A,A,B,B]
 *>norep[A,B]	*>norep[A,B]	*>norep[A,B]
@@ -12,6 +13,7 @@
 *F:	*F:	*
 *M3/4	*M3/4	*
 *MM144	*MM144	*
+=-	=-	=-
 8F(L	2f(>	p
 8A	.	.
 8c	.	.
@@ -78,58 +80,58 @@
 4FF	4A 4f	.
 4r	4r	.
 *clefG2	*	*
-8.a(L 8.cc(L	8.ccc(L	p
+8.a(L 8.ccL	8.ccc(L	p
 16gJk 16b-Jk	16bb-Jk	.
 =	=	=
-4f) 4a)	4aa)	.
+4f) 4a	4aa)	.
 4f 4a	4aa	.
-8.f(L 8.a(L	8.aa(L	.
+8.f(L 8.aL	8.aa(L	.
 16cJk 16gJk	16ggJk	.
 =	=	=
-4A) 4f)	4ff)	.
+4A) 4f	4ff)	.
 4A 4f	4ff	.
-4A( 4f(	4ff(	.
+4A( 4f	4ff(	.
 =	=	=
-4c) 4g)	4ee) 4gg)	.
+4c) 4g	4ee 4gg)	.
 4c' 4g'	4ee' 4gg'	.
 4c' 4g'	4ee' 4gg'	.
 =	=	=
-4c( 4g(	4ee( 4gg(	.
-4f) 4a)	4ff) 4aa)	.
-8.a(L 8.cc(L	16ccc(L	.
+4c( 4g	4ee 4gg(	.
+4f) 4a	4ff 4aa)	.
+8.a(L 8.ccL	16ccc(L	.
 .	16ddd	.
 .	16ccc	.
 16gJk 16b-Jk	16bb-J	.
 =	=	=
-4f) 4a)	4aa)	.
+4f) 4a	4aa)	.
 4f 4a	4aa	.
-8.f(L 8.a(L	16aa(L	.
+8.f(L 8.aL	16aa(L	.
 .	16bb-	.
 .	16aa	.
 16cJk 16gJk	16ggJ	.
 =	=	=
-4A) 4f)	4ff)	.
+4A) 4f	4ff)	.
 4A 4f	4ff	.
 4A 4f	4ff	.
 =	=	=
 4c 4g	4gg(	.
 4r	4bb-)	.
-4c( 4g(	4b-( 4ee(	.
+4c( 4g	4b- 4ee(	.
 =	=	=
-4f)	4a) 4ff)	.
+4f)	4a 4ff)	.
 4r	4r	.
-4c( 4e( 4b-(	4ccc(	.
+4c( 4e 4b-	4ccc(	.
 =	=	=
-4f) 4a)	4ff)	.
+4f) 4a	4ff)	.
 4r	4r	.
 *clefF4	*	*
-4C( 4E( 4B-(	4cc(	.
+4C 4E 4B-(	4cc(	.
 =	=	=
-4F) 4A)	4f)	.
+4F 4A)	4f)	.
 4r	4r	.
-4CC#( 4C#(	4c#(	f
+4CC#( 4C#	4c#(	f
 =	=	=
-8DD) 8D)	4.d)	.
+8DD) 8D	4.d)	.
 8F(L	.	.
 8A	.	.
 8F	16f(>L	.
@@ -314,9 +316,9 @@
 *	*^	*
 4C	8dd(L	4e	.
 .	8cc)J	.	.
-4E	2ryy	4.g(\ 4.cc(\	.
+4E	2ryy	4.g(\ 4.cc\	.
 4G	.	.	.
-.	.	8bn) 8dd)	.
+.	.	8bn 8dd)	.
 =	=	=	=
 4c	2dd(	2bn(	.
 4C	.	.	.
@@ -324,7 +326,7 @@
 *	*v	*v	*
 =	=	=
 4A(	4.ff(	.
-4c) 4f)	.	.
+4c 4f)	.	.
 .	32gg(LL>q	.
 .	32ffq	.
 .	32eeJq	.
@@ -334,16 +336,16 @@
 =	=	=
 4Bn(	8aa(L	.
 .	8gg	.
-4d) 4g)	8ff#	.
+4d 4g)	8ff#	.
 .	8gg	.
 4r	8ffn	.
 .	8ddJ	.
 =	=	=
 4c	8dd#L	.
 .	8ee	.
-4A( 4c(	8ff	.
+4A 4c(	8ff	.
 .	8ee	.
-4F) 4dn)	8gg	.
+4F 4dn)	8gg	.
 .	8ffJ	.
 =	=	=
 4G 4Bn	8eeL	.
@@ -381,7 +383,7 @@
 12gJ	.	.
 =	=	=
 *	*^	*
-4c) 4e)	4ryy	8dd(L	.
+4c) 4e	4ryy	8dd(L	.
 .	.	8cc)J	.
 *clefF4	*	*	*
 4E	8dd(L	4g	.
@@ -499,14 +501,14 @@
 .	8c 8e-	.
 =	=	=
 4G)	8BnL 8dL	.
-.	8e-( 8g(	.
+.	8e-( 8g	.
 4r	8d 8f	.
 .	8c 8e-	.
 8r	8B 8d	.
-8F#(	8c)J 8e-)J	.
+8F#(	8c)J 8e-J	.
 =	=	=
 4G)	8BnL 8dL	.
-.	8e-( 8g(	.
+.	8e-( 8g	.
 4r	8d 8f	.
 .	8c 8e-	.
 8r	8B 8d	.
@@ -519,20 +521,20 @@
 8G	8B 8d	.
 8F#J	8cJ 8e-J	.
 =	=	=
-4G)	8Bn)L 8d)L	.
-.	8A#( 8c#(	.
+4G)	8Bn)L 8dL	.
+.	8A#( 8c#	.
 4r	8B 8d	.
 .	8c# 8en	.
 4r	8d 8fn	.
-.	8e)J 8g)J	.
+.	8e)J 8gJ	.
 =	=	=
 4Fn	4f 4a	.
 4F	4cn 4f 4a	.
 4F	4c 4f 4a	.
 =	=	=
 *	*^	*
-2F(	2f( 2a(	2.c	.
-4C)	4e) 4g)	.	.
+2F(	2f 2a(	2.c	.
+4C)	4e 4g)	.	.
 =	=	=	=
 4GG	16g(KL	4Bn 4d	.
 .	8.f)J	.	.
@@ -540,13 +542,13 @@
 4GG	4d 4f	4B	.
 *	*v	*v	*
 =	=	=
-2GG(	2Bn( 2d( 2f(	.
+2GG(	2Bn( 2d 2f(	.
 4AA)	4c) 4e)	.
 =	=	=
-4FF	8e(L 8g(L	.
-.	8d)J 8f)J	.
-4GG	4c( 4e(	.
-4GG	4Bn) 4d)	.
+4FF	8e(L 8gL	.
+.	8d)J 8fJ	.
+4GG	4c( 4e	.
+4GG	4Bn) 4d	.
 =	=	=
 4C	8c 8e	.
 .	8cc'L	.
@@ -576,8 +578,8 @@
 *v	*v	*	*	*
 *	*v	*v	*
 =	=	=
-4F(	8ee(L 8gg(L	.
-.	8dd)J 8ff)J	.
+4F(	8eeL 8gg(L	.
+.	8ddJ 8ff)J	.
 4G	4cc 4ee	.
 4F)	4bn 4dd	.
 =	=	=
@@ -701,15 +703,15 @@
 4E(	4cc	.	.
 4C)	4ee)	.	.
 =	=	=	=
-2.G	2cc( 2ee(	2.g	.
-.	4bn) 4dd)	.	.
+2.G	2cc 2ee(	2.g	.
+.	4bn 4dd)	.	.
 =	=	=	=
 4r	4gg(	4r	.
 4E(	4cc	2g	.
 4C)	4ee)	.	.
 =	=	=	=
-2.G	2cc( 2ee(	2.g	.
-.	4bn) 4dd)	.	.
+2.G	2cc 2ee(	2.g	.
+.	4bn 4dd)	.	.
 *	*v	*v	*
 =	=	=
 4F 4A 4d	4a(>	.
@@ -736,7 +738,7 @@
 4E(	4c	.
 4C)	4e)	.
 =	=	=
-2.GG 2.G	2c((> 2e((>	.
+2.GG 2.G	2c((> 2e	.
 .	4Bn) 4d)	.
 =	=	=
 *	*^	*
@@ -745,7 +747,7 @@
 4C)	4e)	.	.
 *	*v	*v	*
 =	=	=
-2.GG 2.G	2c((> 2e((>	.
+2.GG 2.G	2c((> 2e	.
 .	4Bn) 4d)	.
 =	=	=
 4FF 4AA 4D	4A(	.
@@ -859,15 +861,15 @@
 .	8dd 8gg#	.
 =	=	=
 4AA	8cc# 8aa	.
-.	8ff(L 8aa(L	.
+.	8ffL 8aa(L	.
 4r	8ee 8ggn	.
 .	8dd 8ff	.
 *clefG2	*	*
 8r	8cc# 8ee	.
 8g#(	8ddJ 8ffJ	.
 =	=	=
-4a)	8cc#) 8ee)	.
-.	8f(L 8a(L	.
+4a)	8cc# 8ee)	.
+.	8f(L 8aL	.
 4r	8e 8g	.
 .	8d 8f	.
 *clefF4	*	*
@@ -881,18 +883,18 @@
 8A	8c# 8e	.
 8G#J	8dJ 8fJ	.
 =	=	=
-4A)	4c#) 4e)	.
+4A)	4c#) 4e	.
 4r	4r	.
 4r	4r	.
 =	=	=
-8A(L	8cn(L 8e(L	pp
+8A(L	8cn(L 8eL	pp
 8G#	8d 8f	.
 8A	8c 8e	.
 8G#	8d 8f	.
 8A	8c 8e	.
 8G#J	8dJ 8fJ	.
 =	=	=
-4A)	4c) 4e)	.
+4A)	4c) 4e	.
 4r	4r	.
 4r	4r	.
 =	=	=
@@ -989,58 +991,58 @@
 4FF	4A 4f	.
 4r	4r	.
 *clefG2	*	*
-8.a(L 8.cc(L	8.ccc(L	p
+8.a(L 8.ccL	8.ccc(L	p
 16gJk 16b-Jk	16bb-Jk	.
 =	=	=
-4f) 4a)	4aa)	.
+4f) 4a	4aa)	.
 4f 4a	4aa	.
-8.f(L 8.a(L	8.aa(L	.
+8.f(L 8.aL	8.aa(L	.
 16cJk 16gJk	16ggJk	.
 =	=	=
-4A) 4f)	4ff)	.
+4A) 4f	4ff)	.
 4A 4f	4ff	.
-4A( 4f(	4ff(	.
+4A( 4f	4ff(	.
 =	=	=
-4c) 4g)	4ee) 4gg)	.
+4c) 4g	4ee 4gg)	.
 4c' 4g'	4ee' 4gg'	.
 4c' 4g'	4ee' 4gg'	.
 =	=	=
-4c( 4g(	4ee( 4gg(	.
-4f) 4a)	4ff) 4aa)	.
-8.a(L 8.cc(L	16ccc(L	.
+4c( 4g	4ee 4gg(	.
+4f) 4a	4ff 4aa)	.
+8.a(L 8.ccL	16ccc(L	.
 .	16ddd	.
 .	16ccc	.
 16gJk 16b-Jk	16bb-J	.
 =	=	=
-4f) 4a)	4aa)	.
+4f) 4a	4aa)	.
 4f 4a	4aa	.
-8.f(L 8.a(L	16aa(L	.
+8.f(L 8.aL	16aa(L	.
 .	16bb-	.
 .	16aa	.
 16cJk 16gJk	16ggJ	.
 =	=	=
-4A) 4f)	4ff)	.
+4A) 4f	4ff)	.
 4A 4f	4ff	.
 4A 4f	4ff	.
 =	=	=
 4c 4g	4gg(	.
 4r	4bb-)	.
-4c( 4g(	4b-( 4ee(	.
+4c( 4g	4b- 4ee(	.
 =	=	=
-4f)	4a) 4ff)	.
+4f)	4a 4ff)	.
 4r	4r	.
-4c( 4e( 4b-(	4ccc(	.
+4c( 4e 4b-	4ccc(	.
 =	=	=
-4f) 4a)	4ff)	.
+4f) 4a	4ff)	.
 4r	4r	.
 *clefF4	*	*
-4C( 4E( 4B-(	4cc(	.
+4C 4E 4B-(	4cc(	.
 =	=	=
-4F) 4A)	4f)	.
+4F 4A)	4f)	.
 4r	4r	.
-4CC#( 4C#(	4c#(	f
+4CC#( 4C#	4c#(	f
 =	=	=
-8DD) 8D)	4.d)	.
+8DD) 8D	4.d)	.
 8F(L	.	.
 8A	.	.
 8F	16f(>L	.
@@ -1260,17 +1262,17 @@
 *	*^	*
 4FF	8g(L	4A	.
 .	8f)J	.	.
-4AA	4.c((> 4.f((>	2ryy	.
+4AA	4.c((> 4.f	2ryy	.
 4C	.	.	.
-.	8e) 8g)	.	.
+.	8e 8g)	.	.
 *	*v	*v	*
 =	=	=
-4F	2e((> 2g((>	.
+4F	2e(> 2g(	.
 4FF	.	.
 4r	4f) 4a)	.
 =	=	=
 4D(	4.b-	.
-4F) 4B-)	.	.
+4F 4B-)	.	.
 .	32cc(LL>q	.
 .	32b-q	.
 .	32aJq	.
@@ -1280,7 +1282,7 @@
 =	=	=
 4E(	8dd(L	.
 .	8cc	.
-4G) 4c)	8bn	.
+4G 4c)	8bn	.
 .	8cc	.
 4r	8b-	.
 .	8gJ	.
@@ -1299,26 +1301,26 @@
 4r	8d	.
 .	8c)J	.
 =	=	=
-12F(L	8g#(L 8gg#(L	.
+12F(L	8g#L 8gg#(L	.
 12A	.	.
-.	8a) 8aa)	.
+.	8a 8aa)	.
 12cJ	.	.
-12FL	8g#( 8gg#(	.
+12FL	8g# 8gg#(	.
 12A	.	.
-.	8a) 8aa)	.
+.	8a 8aa)	.
 12cJ	.	.
-12FL	8g#( 8gg#(	.
+12FL	8g# 8gg#(	.
 12A	.	.
-.	8a)J 8aa)J	.
+.	8aJ 8aa)J	.
 12cJ	.	.
 =	=	=
-12EL	8bn(L 8bbn(L	.
+12EL	8bnL 8bbn(L	.
 12G	.	.
-.	8cc) 8ccc)	.
+.	8cc 8ccc)	.
 12cJ	.	.
-12EL	8b( 8bb(	.
+12EL	8b 8bb(	.
 12G	.	.
-.	8cc) 8ccc)	.
+.	8cc 8ccc)	.
 12cJ	.	.
 12EL	8bb-(	.
 12B-	.	.
@@ -1326,7 +1328,7 @@
 12cJ	.	.
 =	=	=
 *	*^	*
-4F) 4A)	4ryy	8gg(L	.
+4F 4A)	4ryy	8gg(L	.
 .	.	8ff)J	.
 4A	8gg(L	4cc	.
 .	8ff)J	.	.
@@ -1443,20 +1445,20 @@
 .	8f 8a-	.
 =	=	=
 4c)	8eL 8gL	.
-.	8a-( 8cc(	.
+.	8a-( 8cc	.
 4r	8g 8b-	.
 .	8f 8a-	.
 8r	8e 8g	.
 8Bn(	8fJ 8a-J	.
 =	=	=
-4c)	8e)L 8g)L	.
-.	8a-( 8cc(	.
+4c)	8e)L 8gL	.
+.	8a-( 8cc	.
 4r	8g 8b-	.
 .	8f 8a-	.
 8r	8e 8g	.
-8Bn(	8f)J 8a-)J	.
+8Bn(	8f)J 8a-J	.
 =	=	=
-8cL	8e(L 8g(L	.
+8cL	8e(L 8gL	.
 8Bn	8f 8a-	.
 8c	8e 8g	.
 8B	8f 8a-	.
@@ -1468,15 +1470,15 @@
 4r	8e 8g	.
 .	8f#X 8an	.
 4r	8g 8b-	.
-.	8a)J 8cc)J	.
+.	8a)J 8ccJ	.
 =	=	=
 *	*^	*
 4B-X	4b-/ 4dd/	4ryy	.
 4B-	4b- 4dd	4fn	.
 4B-	4b- 4dd	4f	.
 =	=	=	=
-2B-(	2b-( 2dd(	2.f	.
-4F)	4a) 4cc)	.	.
+2B-(	2b- 2dd(	2.f	.
+4F)	4a 4cc)	.	.
 =	=	=	=
 4C	16cc(KL	4e 4g	.
 .	8.b-)J	.	.
@@ -1484,13 +1486,13 @@
 4C	4g 4b-	4e	.
 *	*v	*v	*
 =	=	=
-2C(>	2e((> 2g((> 2b-((>	.
+2C(>	2e((> 2g 2b-	.
 4D)	4f) 4a)	.
 =	=	=
-4BB-	8a(L 8cc(L	.
-.	8g)J 8b-)J	.
-4C	4f( 4a(	.
-4C	4e) 4g)	.
+4BB-	8a(L 8ccL	.
+.	8g)J 8b-J	.
+4C	4f( 4a	.
+4C	4e) 4g	.
 =	=	=
 4F	8f 8a	.
 .	8ff'L	.
@@ -1522,8 +1524,8 @@
 *	*	*v	*v	*
 *v	*v	*	*
 =	=	=
-4B-(	8aa(L 8ccc(L	.
-.	8gg)J 8bb-)J	.
+4B-(	8aaL 8ccc(L	.
+.	8ggJ 8bb-)J	.
 4c	4ff 4aa	.
 4B-)	4ee 4gg	.
 =	=	=

@@ -31,6 +31,21 @@ Release notes up to 1.9.3 are in [GitHub Releases](https://github.com/OMR-PRAIG-
 
 ### Fixed
 
+- **What a survey of about a million `**kern` pages found** (C. Peñarrubia, 2026-12; regression tests in
+  `test/test_survey_2026_12.py`):
+  - A cell the grammar read only in part lost the rest without a warning (`*Xbrackettup` read as `*`, `*>1, 3`
+    as `*>1`): the whole cell must now be read. Tandem interpretations the grammar does not model (`*tacet`,
+    `*15ma`, `*X15ma`, `*15ba`, `*X15ba`, `*Xbrackettup`, any `*<name>`) and section labels with spaces are kept
+    as written; anything else that is not read whole is an error, kept as an `ErrorToken` and reported.
+  - `=-` (invisible barline) is kept, with its `-`, on any barline type (`=:|!-`); its row used to vanish.
+    Barlines with more than two `=` (`====`) are kept as written.
+  - Each note of a chord keeps its own ties, slurs, articulations and other signs (`4d] 4g` stays so; it was
+    `4d] 4g]`, which ties the G too). The stem and the beams are the chord's and still go on every note.
+  - Doubled signs are kept: `^^` (heavy accent) and `::`.
+  - `basicKern` / `basicExtendedKern` keep every note of a chord with signs (it kept only the first).
+  - A `"` at the start of a field (`"u-` in `**text`) no longer opens a CSV quote that swallowed the
+    following lines: files are read with `quoting=csv.QUOTE_NONE`.
+
 - `kp.load`/`kp.loads` with the default `raise_on_errors=False` raised on the first cell the grammar
   rejected, so the documented `(document, errors)` pair never came back. The cell is kept as an
   `ErrorToken` (exported verbatim) and reported in `errors`; with `raise_on_errors=True` a

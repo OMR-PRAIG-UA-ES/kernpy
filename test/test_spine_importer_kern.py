@@ -39,7 +39,7 @@ class KernSpineImporterTest(unittest.TestCase):
 
     def test_measure(self):
         encoding_input = "=:|!-"
-        self.do_test_token_exported(encoding_input, "=:|!")
+        self.do_test_token_exported(encoding_input, "=:|!-")  # `-`: an invisible barline, kept
         self.do_test_token_category(encoding_input, kp.TokenCategory.BARLINES)
 
     def test_percussion_clef(self):
@@ -125,7 +125,7 @@ class KernSpineImporterTest(unittest.TestCase):
         self.do_test_token_exported("8aJJJ", "8@a·J")
         self.do_test_token_exported("32qqbb-///LLL", "32@qq@bb@-·/·L")
         self.do_test_token_exported("32qqbb-\\\\\\LLL", "32@qq@bb@-·L·\\")
-        self.do_test_token_exported("4b::::", "4@b·:")
+        self.do_test_token_exported("4b::::", "4@b·::")  # `::` is a sign of its own; more add nothing
 
     def test_barline_simple(self):
         self.do_test_token_category("=", kp.TokenCategory.BARLINES)
