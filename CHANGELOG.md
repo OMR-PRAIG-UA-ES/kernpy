@@ -2,7 +2,10 @@
 
 Release notes up to 1.9.3 are in [GitHub Releases](https://github.com/OMR-PRAIG-UA-ES/kernpy/releases).
 
-## 1.10.0
+## 1.11.0 (2026-12-14)
+
+1.10.0 was never published: its changes went out as 1.11.0. FARISTOL 1.0's `**kern`, on which the survey's
+fixes were checked, was written by mOOsicae 0.61.18.
 
 ### Added
 
