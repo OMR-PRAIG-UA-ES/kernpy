@@ -5,14 +5,15 @@ If you use kernpy in your research or academic work, please cite it using the fo
 ## BibTeX
 
 ```bibtex
-@software{kernpy2024,
-  title={kernpy: Python Humdrum **kern utilities},
-  author={Rizo Valero, David and Cerveto Serrano, Joan},
-  url={https://github.com/OMR-PRAIG-UA-ES/kernpy},
-  version={1.6.0},
-  year={2024},
-  license={AGPL-3.0-only},
-  organization={Pattern Recognition and Artificial Intelligence Group, University of Alicante}
+@inproceedings{kernpy_cerveto_mec_2025,
+  title        = {kernpy: a Humdrum **Kern Oriented Python Package for Optical Music Recognition Tasks},
+  author       = {Cerveto-Serrano, Joan and Rizo, David and Calvo-Zaragoza, Jorge},
+  editor       = {Lewis, David and Plaksin, Anna and Stremel, Sophie},
+  booktitle    = {Proceedings of the Music Encoding Conference 2025},
+  year         = {2025},
+  address      = {London, United Kingdom},
+  publisher    = {Knowledge Commons},
+  doi          = {10.17613/qhvtd-hkv52},
 }
 ```
 
