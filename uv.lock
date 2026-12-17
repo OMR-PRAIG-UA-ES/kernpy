@@ -1116,7 +1116,7 @@ wheels = [
 
 [[package]]
 name = "kernpy"
-version = "1.11.0"
+version = "1.11.1"
 source = { editable = "." }
 dependencies = [
     { name = "antlr4-python3-runtime" },
