@@ -237,27 +237,30 @@ class Exporter:
                 if non_place_holder_in_row:  # if the row contains just place holders due to an ommitted place holder, don't add it
                     rows.insert(0, row)
 
-            # now, export the signatures
-            node_signatures = None
+            # Replay the signatures in force, one column per exported spine. A spine
+            # with no clef, key, or meter (for example **dynam) still occupies its
+            # column, as a null interpretation, so the row matches the barlines.
+            node_signatures = []
             for node in document.tree.stages[from_stage]:
-                if not node.header_node or node.header_node.token.encoding not in options.spine_types:
+                header = node.header_node.token if node.header_node else None
+                if header is None or header.encoding not in options.spine_types:
+                    continue
+                if options.spine_ids is not None and header.spine_id not in options.spine_ids:
                     continue
                 node_signature_rows = []
-                for signature_node in node.last_signature_nodes.nodes.values():
-                    if not self.is_signature_cancelled(signature_node, node, from_stage, to_stage):
-                        node_signature_rows.append(self.export_token(signature_node, options))
-                if len(node_signature_rows) > 0:
-                    if not node_signatures:
-                        node_signatures = []  # an array for each spine
-                    node_signatures.append(node_signature_rows)
+                if node.last_signature_nodes is not None:
+                    for signature_node in node.last_signature_nodes.nodes.values():
+                        if not self.is_signature_cancelled(signature_node, node, from_stage, to_stage):
+                            node_signature_rows.append(self.export_token(signature_node, options))
+                node_signatures.append(node_signature_rows)
 
-            if node_signatures:
+            if any(node_signatures):
                 max_signature_rows = max(len(signature_rows) for signature_rows in node_signatures)
                 for irow in range(max_signature_rows):
                     row = []
-                    for icol in range(len(node_signatures)):  # len(node_signatures) = number of selected spines
-                        if irow < len(node_signatures[icol]):
-                            row.append(node_signatures[icol][irow])
+                    for signature_rows in node_signatures:
+                        if irow < len(signature_rows):
+                            row.append(signature_rows[irow])
                         else:
                             row.append('*')
                     rows.append(row)

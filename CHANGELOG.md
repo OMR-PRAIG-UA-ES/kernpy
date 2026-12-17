@@ -2,6 +2,22 @@
 
 Release notes up to 1.9.3 are in [GitHub Releases](https://github.com/OMR-PRAIG-UA-ES/kernpy/releases).
 
+## Unreleased
+
+### Added
+
+- `kp.ranges(document, *, duration, count, tempo, offset, fallback_meter, keep_tail)` returns inclusive `(start, end)` measure numbers so a score can be cut into fragments of similar length. A bar lasts as long as the meter in force on the `**kern` spines (`*M4/4` at quarter = 60 is 4 seconds; `*M3/4` at the same tempo is 3 seconds). Pass each pair to `kp.dump`.
+- `duration` is seconds, or a function you write that returns the next target. The distribution and the seed belong to that function. kernpy calls it once per fragment and does not import `random`, NumPy, or matplotlib.
+- `count` is how many fragments one score becomes. With a `**kern` spine the fragments share audio time. Without one, `count` groups barlines. `duration` and `offset` need a `**kern` spine.
+- `tempo` replaces every `*MM`. Leave it out to use the mark in the score. A file with no `*MM` needs `tempo` when `duration` is set.
+- `offset` drops whole bars that start before that many seconds. A function passed as `offset` is sampled once per score.
+- `keep_tail=False` drops a final duration fragment that never reached its target.
+- Walking a directory is the caller's loop. Each file keeps its own meters and its own `*MM`. See `docs/guides/transform-documents.md` and `examples/cut_directory.py`.
+
+### Fixed
+
+- A slice that starts after the first measure reprinted clef, key, and meter only for spines that had those tokens. A `**kern`/`**dynam` file then had short rows and would not load. Every exported spine keeps its column. A spine with no signature in that row is `*`.
+
 ## 1.11.0 (2026-12-14)
 
 1.10.0 was never published: its changes went out as 1.11.0. FARISTOL 1.0's `**kern`, on which the survey's

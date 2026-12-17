@@ -164,6 +164,41 @@ for group_start in range(first, last + 1, group_size):
 ```
 
 
+## Cut a directory into similar lengths
+
+Each file keeps its own meters and its own `*MM`. The loop only shares the target. A 4/4 chorale and a 3/4 divertimento, cut at 8 seconds, do not come out with the same number of bars. Pass `tempo` when a file has no metronome mark, as `5901766.krn` does not. Pass one number to force the same tempo on every file.
+
+The distribution and the seed belong to your code. `random.Random(0)` below is created once, outside the function kernpy calls. kernpy does not sample, reseed, or import NumPy.
+
+```python
+import random
+from pathlib import Path
+import kernpy as kp
+
+sources = [
+    Path('test/resources/legacy/chor009.krn'),
+    Path('test/resources/mozart/divertimento-quartet.krn'),
+    Path('test/resources/grandstaff/5901766.krn'),
+]
+output_dir = Path('fragments')
+output_dir.mkdir(exist_ok=True)
+length = random.Random(0)
+
+for path in sources:
+    document, errors = kp.load(path)
+    # The fantasia has no *MM. The others do. tempo=60 forces one tempo.
+    cuts = kp.ranges(document, duration=lambda: length.uniform(12, 20), tempo=60)
+    for start, end in cuts:
+        kp.dump(
+            document,
+            output_dir / f'{path.stem}_{start}-{end}.krn',
+            from_measure=start,
+            to_measure=end,
+        )
+```
+
+`count=4` asks for four fragments of each score instead of a duration. Without a `**kern` spine, `count` still works and groups barlines evenly. `duration` raises on that file.
+
 ## Create Dataset Inventory
 
 Analyze and catalog a collection:

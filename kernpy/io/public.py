@@ -15,6 +15,7 @@ from kernpy.core import (
     TokenCategoryHierarchyMapper,
     TokenCategory,
 )
+from kernpy.core.ranges import ranges as compute_ranges
 
 
 def load(
@@ -406,4 +407,112 @@ def is_monophonic(
     return (number_of_kern_spines == 1
             and number_of_chord_tokens == 0
             and there_is_any_note_rest_token)
+
+
+def ranges(
+    document: Document,
+    *,
+    duration=None,
+    count: int = None,
+    tempo=None,
+    offset=None,
+    fallback_meter: str = "*M4/4",
+    keep_tail: bool = True,
+) -> List[Tuple[int, int]]:
+    """
+    Cut a document into inclusive ``(start, end)`` measure ranges.
+
+    Pass each pair to :func:`dump` or :func:`dumps`. This function does not write files.
+    Exactly one of ``duration`` and ``count`` is required.
+
+    ``duration`` is the target length in seconds, or a zero-argument callable sampled once
+    per fragment. The distribution and the seed belong to your code. kernpy only calls the
+    function and uses the number it returns. It does not import :mod:`random`, NumPy, or
+    matplotlib. Create the generator outside the function so the seed advances.
+
+    ``count`` is how many fragments this one score becomes. With a ``**kern`` spine the
+    fragments share audio time, using each measure's meter. Without a ``**kern`` spine,
+    ``count`` groups barlines evenly and does not need a meter. ``duration`` and ``offset``
+    need a ``**kern`` spine, because both read the length of each measure.
+
+    A measure lasts as long as the meter in force, not as long as its notes. ``*M4/4`` at
+    quarter = 60 is 4 seconds. ``*M3/4`` at the same tempo is 3 seconds. ``tempo`` replaces
+    every ``*MM``. When ``tempo`` is omitted, each measure uses the ``*MM`` in force.
+    ``offset`` drops whole measures that start before that many seconds. It may be a number
+    or a callable sampled once per score.
+
+    Args:
+        document (Document): Parsed score.
+        duration: Target seconds, or a callable ``() -> number`` sampled once per fragment.
+        count (int): Number of fragments for this score.
+        tempo: Quarter-note BPM that replaces ``*MM``. Omit it to read the score.
+        offset: Seconds to skip at the start, or a callable sampled once. Omit it to start
+            at measure 1.
+        fallback_meter (str): Meter used when a measure has no ``*M`` and no ``*met(C)`` or
+            ``*met(C|)``. Default ``*M4/4``.
+        keep_tail (bool): Keep a final duration fragment that is shorter than its target.
+            ``count`` always keeps every remaining measure.
+
+    Returns (List[Tuple[int, int]]): Inclusive 1-based measure pairs.
+
+    Raises:
+        TypeError: ``document`` is not a Document.
+        ValueError: The arguments, the meter, the tempo, or the spines cannot produce a cut.
+            ``duration`` or ``offset`` on a file with no ``**kern`` spine raises.
+
+    Examples:
+        Eight seconds of 4/4 at ``*MM60`` is two bars. The same call on 3/4 music takes more
+        bars, because each bar is only three seconds:
+
+        >>> import kernpy as kp
+        >>> document, _ = kp.load('test/resources/fragments/scores/four_four_4.krn')
+        >>> list(kp.ranges(document, duration=8))
+        [(1, 2), (3, 4)]
+        >>> for start, end in kp.ranges(document, count=2):
+        ...     fragment = kp.dumps(document, from_measure=start, to_measure=end)
+        ...     fragment.splitlines()[0]
+        '**kern'
+        '**kern'
+
+        A distribution is any zero-argument callable. The seed stays in your generator:
+
+        >>> import random
+        >>> eight, _ = kp.load('test/resources/fragments/scores/four_four_8.krn')
+        >>> length = random.Random(0)
+        >>> kp.ranges(eight, duration=lambda: length.uniform(6, 10))
+        [(1, 3), (4, 6), (7, 8)]
+
+        NumPy uses the same hook. Install it yourself; kernpy does not depend on it:
+
+        >>> import numpy as np
+        >>> bitgen = np.random.default_rng(0)
+        >>> numpy_pairs = kp.ranges(eight, duration=lambda: float(bitgen.uniform(6, 10)))
+        >>> numpy_pairs[0][0]
+        1
+
+        Real files in this repository. ``chor009.krn`` is 4/4 at ``*MM60``, so eight seconds
+        is the first two measures. ``divertimento-quartet.krn`` is 3/4 at ``*MM70``.
+        ``5901766.krn`` changes meter and has no ``*MM``, so pass ``tempo``:
+
+        >>> chorale, _ = kp.load('test/resources/legacy/chor009.krn')
+        >>> kp.ranges(chorale, duration=8)[0]
+        (1, 2)
+        >>> divertimento, _ = kp.load('test/resources/mozart/divertimento-quartet.krn')
+        >>> kp.ranges(divertimento, duration=8)[0]
+        (1, 4)
+        >>> fantasia, _ = kp.load('test/resources/grandstaff/5901766.krn')
+        >>> kp.ranges(fantasia, duration=8, tempo=60)[0]
+        (1, 2)
+        >>> len(kp.ranges(fantasia, count=4))
+        4
+    """
+    return compute_ranges(
+        document,
+        duration=duration,
+        count=count,
+        tempo=tempo,
+        offset=offset,
+        fallback_meter=fallback_meter,
+        keep_tail=keep_tail,
+    )
 

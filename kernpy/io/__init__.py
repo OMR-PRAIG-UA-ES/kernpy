@@ -10,6 +10,7 @@ __all__ = [
     'spine_types',
     'graph',
     'is_monophonic',
+    'ranges',
 ]
 
 

@@ -125,6 +125,34 @@ with open('output.krn', 'w') as f:
 
 ### Document Operations
 
+#### `kp.ranges(document, *, duration=None, count=None, tempo=None, offset=None, fallback_meter='*M4/4', keep_tail=True) -> List[Tuple[int, int]]`
+
+Cut one score into inclusive measure ranges for `dump` / `dumps`. A bar lasts as long as its meter. At quarter = 60, `*M4/4` is 4 seconds and `*M3/4` is 3 seconds.
+
+Pass `duration` as seconds, or as a zero-argument callable sampled once per fragment (`random.Random` or `numpy.random.Generator`). The distribution and the seed belong to your code. kernpy does not import `random`, NumPy, or matplotlib, and it does not keep a seed. Create the generator outside the callable. Pass `count` to split one score into that many fragments. Exactly one of the two is required. `tempo` replaces every `*MM`. Omit it to read the score. `offset` skips bars that start before that many seconds. It may also be a callable sampled once.
+
+`duration` and `offset` need a `**kern` spine. `count` without `offset` does not: it groups barlines evenly.
+
+**Examples:**
+
+```python
+import random
+import kernpy as kp
+
+chorale, _ = kp.load('test/resources/legacy/chor009.krn')          # *M4/4 *MM60
+divertimento, _ = kp.load('test/resources/mozart/divertimento-quartet.krn')  # *M3/4 *MM70
+fantasia, _ = kp.load('test/resources/grandstaff/5901766.krn')     # meters change, no *MM
+
+kp.ranges(chorale, duration=8)[0]            # (1, 2)
+kp.ranges(divertimento, duration=8)[0]       # (1, 4)
+kp.ranges(fantasia, duration=8, tempo=60)[0] # (1, 2)
+kp.ranges(fantasia, count=4)                 # four spans covering the score
+
+length = random.Random(0)
+for start, end in kp.ranges(chorale, duration=lambda: length.uniform(8, 16)):
+    kp.dump(chorale, f'chorale_{start}-{end}.krn', from_measure=start, to_measure=end)
+```
+
 #### `kp.concat(documents) -> Document`
 
 Concatenate multiple documents sequentially.

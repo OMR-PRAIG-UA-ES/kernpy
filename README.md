@@ -438,6 +438,20 @@ document.get_metacomments(KeyComment='non_existing_key')
 # []
 ```
 
+### Cut a score into similar lengths
+
+`kp.ranges` returns inclusive `(start, end)` measures for `kp.dump`. A bar lasts as long as its meter. Pass a number of seconds, or a function of yours: the distribution and the seed stay in your code. A cut stays on a barline, so a fragment can run past that request by less than one bar. [Details](https://kernpy.pages.dev/guides/transform-documents/#cut-a-score-into-similar-lengths).
+
+```python
+import random
+import kernpy as kp
+
+document, _ = kp.load("path/to/file.krn")
+length = random.Random(0)  # the seed lives here, not in kernpy
+for start, end in kp.ranges(document, duration=lambda: length.uniform(8, 16)):
+    kp.dump(document, f"fragment_{start}-{end}.krn", from_measure=start, to_measure=end)
+```
+
 ## Transpose
 - Inspect what intervals are available for transposing.
 ```python
