@@ -1,6 +1,7 @@
 /*
 This grammar is used in mOOsicae and kernpy. It must be kept synchronised
 Changes (please, add here the authors and date of each change):
+27th December 2026. Zskkk. Dotted and dashed bar lines, including double forms (#77).
 30th september 2026. David Rizo. `*clefX`, Humdrum's percussion clef (Verovio and humlib read it).
 27th september 2026. David Rizo. Signifiers in any order inside a note or rest, as Humdrum allows
     (`a4`, `4a`, `r2`, `cc#8`), same rules as mOOsicae's combined grammar.
@@ -288,7 +289,7 @@ barline: EQUAL EQUAL? // sometimes found == to denote system break
     barLineType?
     fermata?
     CHAR_j? // sometimes found
-    DOT? // sometimes found
+    DOT? // legacy trailing dot after other marks
     footnote?; // sometimes found -- TODO should it be after any symbol?
 
 //barlineWidth: (EXCLAMATION? PIPE EXCLAMATION?);
@@ -303,13 +304,17 @@ barLineType:
     |
     EXCLAMATION PIPE COLON // left-repeat
     |
-    EQUAL? COLON PIPE EXCLAMATION // right-repeat -- sometimes we've found the structure ==:|!
+    EQUAL? COLON PIPE EXCLAMATION? // right-repeat, including :| and :|!
     |
     COLON PIPE EXCLAMATION? PIPE COLON // left-right repeat (the exclamation should appear - corrected in parser)
     |
     COLON EXCLAMATION COLON // left-right repeat - wrong encoding (the exclamation should appear - corrected in parser)
     |
     COLON EXCLAMATION EXCLAMATION COLON
+    |
+    DOT DOT? // dotted or double dotted
+    |
+    COLON COLON? // dashed or double dashed, without a repeat stroke
     |
     EQUAL // end bar line (the first equal is encoded in the skmBarLine rule)
     ;

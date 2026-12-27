@@ -142,6 +142,18 @@ class KernSpineImporterTest(unittest.TestCase):
         self.do_test_token_category("=3", kp.TokenCategory.BARLINES)
         self.do_test_token_category("=4", kp.TokenCategory.BARLINES)
 
+    def test_dotted_and_dashed_barlines(self):
+        for shape in (".", "..", ":", "::"):
+            for number in ("", "12"):
+                with self.subTest(shape=shape, number=number):
+                    token = self.do_test_token_exported("=" + number + shape, "=" + shape)
+                    self.assertEqual(kp.TokenCategory.BARLINES, token.category)
+
+    def test_colons_next_to_strokes_remain_repeats(self):
+        for bar in ("=:|", "=:|!", "=!|:", "=:|!|:", "=|:"):
+            with self.subTest(bar=bar):
+                self.do_test_token_exported(bar, bar)
+
     def test_barlines_with_repetitions_without_numbers(self):
         self.do_test_token_category("=!|:", kp.TokenCategory.BARLINES)
         self.do_test_token_category("=:|!|:", kp.TokenCategory.BARLINES)
